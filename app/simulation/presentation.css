@@ -1,0 +1,235 @@
+/* Estilos para Modo Apresentação */
+
+/* Animação de destaque para elementos importantes */
+@keyframes highlight-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(16, 185, 129, 0.8);
+    transform: scale(1.02);
+  }
+}
+
+/* Efeito de brilho mais intenso para apresentação */
+@keyframes intense-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Animação de entrada dramática */
+@keyframes dramatic-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Efeito de spotlight para elementos em destaque */
+.spotlight-effect {
+  position: relative;
+  animation: highlight-pulse 3s ease-in-out infinite;
+}
+
+.spotlight-effect::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(16, 185, 129, 0.4),
+    rgba(59, 130, 246, 0.4),
+    rgba(168, 85, 247, 0.4),
+    transparent
+  );
+  background-size: 400% 400%;
+  animation: intense-shimmer 3s linear infinite;
+  border-radius: inherit;
+  z-index: -1;
+  filter: blur(8px);
+}
+
+/* Texto com efeito de brilho para títulos principais */
+.presentation-title {
+  background: linear-gradient(
+    90deg,
+    rgb(16, 185, 129),
+    rgb(59, 130, 246),
+    rgb(168, 85, 247),
+    rgb(236, 72, 153),
+    rgb(16, 185, 129)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: intense-shimmer 4s linear infinite;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+/* Card de destaque com sombra intensa */
+.presentation-card {
+  animation: dramatic-entrance 0.6s ease-out;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.presentation-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Indicador de status expandido para apresentação */
+.presentation-status-badge {
+  padding: 1rem 2rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: dramatic-entrance 0.5s ease-out;
+}
+
+/* Efeito de scan mais visível */
+.presentation-scan-line {
+  height: 4px;
+  box-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+}
+
+/* Números grandes para estatísticas */
+.presentation-stat {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Botões mais impactantes */
+.presentation-button {
+  padding: 1.25rem 2.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.presentation-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Overlay de sucesso mais dramático */
+.presentation-success-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.95),
+    rgba(5, 150, 105, 0.95)
+  );
+  backdrop-filter: blur(20px);
+  animation: dramatic-entrance 0.5s ease-out;
+}
+
+/* Ícones maiores em modo apresentação */
+.presentation-icon {
+  width: 4rem;
+  height: 4rem;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+}
+
+/* Grid de reconhecimento mais visível */
+.presentation-scan-grid {
+  border-width: 3px;
+  box-shadow: 0 0 30px currentColor, inset 0 0 30px currentColor;
+}
+
+/* Feedback visual mais forte */
+.presentation-feedback {
+  font-size: 1.5rem;
+  font-weight: 800;
+  padding: 1.5rem 3rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  animation: dramatic-entrance 0.4s ease-out;
+}
+
+/* Efeito de partículas de sucesso */
+@keyframes particle-float {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) scale(0);
+    opacity: 0;
+  }
+}
+
+.success-particle {
+  animation: particle-float 2s ease-out forwards;
+}
+
+/* Barra de progresso mais visível */
+.presentation-progress {
+  height: 8px;
+  box-shadow: 0 0 20px currentColor;
+}
+
+/* Logs com destaque maior */
+.presentation-log-item {
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border-width: 2px;
+  font-size: 1.125rem;
+  animation: dramatic-entrance 0.5s ease-out;
+}
+
+/* Relógio grande para apresentação */
+.presentation-clock {
+  font-size: 2.5rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Modo fullscreen - ocultar scrollbars */
+:fullscreen {
+  overflow: auto;
+}
+
+:fullscreen::-webkit-scrollbar {
+  display: none;
+}
+
+/* Aumentar contraste em modo apresentação */
+.presentation-mode {
+  --contrast-boost: 1.2;
+  filter: contrast(var(--contrast-boost));
+}
+
+/* Cursor personalizado para apresentação */
+.presentation-mode {
+  cursor: none;
+}
+
+.presentation-mode * {
+  cursor: none;
+}
+
+/* Mostrar cursor apenas em elementos interativos */
+.presentation-mode button,
+.presentation-mode a,
+.presentation-mode input {
+  cursor: pointer;
+}

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preços - Escola Segura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .pricing-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 60px rgba(16, 185, 129, 0.2);
+        }
+        
+        .pricing-card.featured {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            border: 2px solid var(--primary);
+        }
+        
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            right: 2rem;
+            background: linear-gradient(135deg, var(--primary), #059669);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .plan-name {
+            color: #f1f5f9;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .plan-description {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .plan-price {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .price-currency {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .price-value {
+            color: #f1f5f9;
+            font-size: 3.5rem;
+            font-weight: 900;
+        }
+        
+        .price-period {
+            color: #64748b;
+            font-size: 1rem;
+        }
+        
+        .price-note {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-bottom: 2rem;
+        }
+        
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 2rem 0;
+        }
+        
+        .plan-features li {
+            color: #cbd5e1;
+            padding: 0.875rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .plan-features i {
+            color: var(--primary);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .btn-plan {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        
+        .btn-plan.primary {
+            background: linear-gradient(135deg, var(--primary), #059669);
+            color: white;
+        }
+        
+        .btn-plan.secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: #f1f5f9;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-plan:hover {
+            transform: translateY(-2px);
+        }
+        
+        .faq-section {
+            max-width: 800px;
+            margin: 4rem auto 0;
+        }
+        
+        .faq-item {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        
+        .faq-question {
+            width: 100%;
+            padding: 1.5rem;
+            background: none;
+            border: none;
+            color: #f1f5f9;
+            font-size: 1.125rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question:hover {
+            color: var(--primary);
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            color: #94a3b8;
+            line-height: 1.7;
+            display: none;
+        }
+        
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar glass" id="navbar">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <i class="ph ph-shield-check"></i>
+                <span>Escola Segura</span>
+            </div>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#funcionalidades">Funcionalidades</a></li>
+                <li><a href="precos.html">Preços</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            
+            <div class="nav-actions">
+                <a href="login.html" class="btn-secondary">Área do Cliente</a>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menu">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" style="padding: 8rem 0 4rem; min-height: auto;">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <div class="hero-badge" style="margin: 0 auto;">
+                    <i class="ph ph-currency-dollar"></i>
+                    <span>Planos Transparentes</span>
+                </div>
+                
+                <h1 class="hero-title" style="font-size: 3rem;">
+                    Escolha o Plano <span class="gradient-text">Ideal</span> para sua Escola
+                </h1>
+                
+                <p class="hero-subtitle">
+                    30 dias de teste gratuito em todos os planos. Sem cartão de crédito. Cancele quando quiser.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="features" style="padding: 2rem 0 4rem;">
+        <div class="container">
+            <div class="pricing-grid">
+                <!-- Starter Plan -->
+                <div class="pricing-card" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="plan-name">Starter</h3>
+                    <p class="plan-description">Para escolas pequenas começando a jornada digital</p>
+                    
+                    <div class="plan-price">
+                        <span class="price-currency">R$</span>
+                        <span class="price-value">497</span>
+                        <span class="price-period">/mês</span>
+                    </div>
+                    <p class="price-note">Até 100 alunos</p>
+                    
+                    <ul class="plan-features">
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Reconhecimento facial AWS</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Notificações WhatsApp</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>1 ponto de acesso</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Dashboard básico</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Suporte por e-mail</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Relatórios mensais</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="cadastro.html" class="btn-plan secondary">
+                        <span>Começar Teste</span>
+                        <i class="ph ph-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Professional Plan -->
+                <div class="pricing-card featured" data-aos="fade-up" data-aos-delay="200">
+                    <div class="pricing-badge">Mais Popular</div>
+                    <h3 class="plan-name">Professional</h3>
+                    <p class="plan-description">Para escolas de médio porte que buscam eficiência</p>
+                    
+                    <div class="plan-price">
+                        <span class="price-currency">R$</span>
+                        <span class="price-value">997</span>
+                        <span class="price-period">/mês</span>
+                    </div>
+                    <p class="price-note">Até 500 alunos</p>
+                    
+                    <ul class="plan-features">
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Tudo do Starter, mais:</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Termômetro emocional</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Detecção anti-tailgating</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Até 3 pontos de acesso</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Dashboard avançado</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Suporte prioritário</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>API para integrações</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="cadastro.html" class="btn-plan primary">
+                        <span>Começar Teste</span>
+                        <i class="ph ph-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="plan-name">Enterprise</h3>
+                    <p class="plan-description">Para redes de ensino e grandes instituições</p>
+                    
+                    <div class="plan-price">
+                        <span class="price-value" style="font-size: 2.5rem;">Personalizado</span>
+                    </div>
+                    <p class="price-note">Ilimitado</p>
+                    
+                    <ul class="plan-features">
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Tudo do Professional, mais:</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Alerta de estranhos</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Saída inteligente (match pai-aluno)</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Pontos de acesso ilimitados</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Customização completa</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Suporte 24/7 dedicado</span>
+                        </li>
+                        <li>
+                            <i class="ph ph-check-circle"></i>
+                            <span>Consultor de implementação</span>
+                        </li>
+                    </ul>
+                    
+                    <a href="contato.html" class="btn-plan secondary">
+                        <span>Falar com Vendas</span>
+                        <i class="ph ph-phone"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-section" data-aos="fade-up">
+                <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
+                    <div class="section-badge" style="margin: 0 auto;">
+                        <i class="ph ph-question"></i>
+                        <span>FAQ</span>
+                    </div>
+                    <h2 class="section-title">Perguntas Frequentes</h2>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Como funciona o período de teste?</span>
+                        <i class="ph ph-caret-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Você tem 30 dias para testar todas as funcionalidades gratuitamente. Não pedimos cartão de crédito e você pode cancelar a qualquer momento sem custo.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>O hardware está incluído no preço?</span>
+                        <i class="ph ph-caret-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        As câmeras e equipamentos são fornecidos em comodato durante a vigência do contrato. A instalação está incluída em todos os planos.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Posso mudar de plano depois?</span>
+                        <i class="ph ph-caret-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Sim! Você pode fazer upgrade ou downgrade a qualquer momento. A mudança entra em vigor no próximo ciclo de cobrança.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Os dados dos alunos estão seguros?</span>
+                        <i class="ph ph-caret-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Absolutamente. Usamos infraestrutura AWS com criptografia de ponta a ponta. Somos 100% conformes com a LGPD e passamos por auditorias de segurança regulares.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Oferecemos treinamento para a equipe?</span>
+                        <i class="ph ph-caret-down"></i>
+                    </button>
+                    <div class="faq-answer">
+                        Sim! Todos os planos incluem treinamento online. Os planos Professional e Enterprise incluem treinamento presencial na instalação.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content glass" data-aos="zoom-in">
+                <h2>Ainda tem dúvidas?</h2>
+                <p>Fale com nosso time comercial e descubra qual plano é ideal para sua escola</p>
+                <a href="contato.html" class="btn-primary">
+                    <span>Agendar Conversa</span>
+                    <i class="ph ph-calendar"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="ph ph-shield-check"></i>
+                        <span>Escola Segura</span>
+                    </div>
+                    <p>Segurança escolar com tecnologia de ponta.</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Escola Segura. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const wasActive = faqItem.classList.contains('active');
+                
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                if (!wasActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

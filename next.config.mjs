@@ -10,7 +10,8 @@ const nextConfig = {
   },
   experimental: {
     appDir: true,
-    serverComponentsExternalPackages: ["@prisma/client"],
+    serverActions: true,
+    serverComponentsExternalPackages: ["@aws-sdk/client-rekognition"],
   },
 }
 
