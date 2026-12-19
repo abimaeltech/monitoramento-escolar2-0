@@ -1,90 +1,34 @@
-# Taxonomy
+<h1><img src="./.github/capa.png" width="100%" alt="Monitoramento Escolar · Tecnologia educacional"></h1>
 
-An open source application built using the new router, server components and everything new in Next.js 13.
+Protótipo de controle de acesso escolar com cadastro de alunos, reconhecimento facial e histórico de entradas. A interface em Next.js e TypeScript reúne a captura pela câmera e a consulta aos registros de acesso.
 
-> **Warning**
-> This app is a work in progress. I'm building this in public. You can follow the progress on Twitter [@shadcn](https://twitter.com/shadcn).
-> See the roadmap below.
+## Fluxo de acesso
 
-## About this project
+| Tela | O que acontece |
+| --- | --- |
+| [Cadastro](app/register/page.tsx) · `/register` | O formulário associa a foto capturada aos dados do aluno. O Amazon Rekognition indexa o rosto e o Supabase armazena o cadastro e a imagem. |
+| [Quiosque](app/kiosk/page.tsx) · `/kiosk` | A câmera captura uma imagem para comparação com os rostos cadastrados. A tela exibe o resultado da busca. |
+| [Simulação](app/simulation/page.tsx) · `/simulation` | A demonstração alterna entre cadastro e reconhecimento e exibe as últimas tentativas de acesso. |
 
-This project as an experiment to see how a modern app (with features like authentication, subscriptions, API routes, static pages for docs ...etc) would work in Next.js 13 and server components.
+O [cadastro da simulação](app/actions/facial-auth-demo.ts) salva dados e fotos no Supabase sem indexar o rosto no Rekognition. Para testar o reconhecimento de ponta a ponta, o cadastro precisa passar por [`registerStudent`](app/actions/facial-auth.ts).
 
-**This is not a starter template.**
+> **Privacidade**
+>
+> A simulação usa serviços externos e o código gera URLs públicas para as fotos. Use apenas dados fictícios e imagens sintéticas em um ambiente de testes isolado. Antes de qualquer uso em uma escola, revise a autenticação, as permissões de armazenamento e a retenção dos dados biométricos.
 
-A few people have asked me to turn this into a starter. I think we could do that once the new features are out of beta.
+## Arquitetura
 
-## Note on Performance
+- **Interface** — React, Next.js, Tailwind CSS e React Webcam.
+- **Reconhecimento** — as [ações do servidor](app/actions/facial-auth.ts) usam o SDK da AWS para indexar rostos e buscar correspondências.
+- **Persistência** — o [esquema do Supabase](supabase-step1-tables.sql) separa os cadastros em `students` e os eventos em `access_logs`. As imagens ficam no Supabase Storage.
 
-> **Warning**
-> This app is using the unstable releases for Next.js 13 and React 18. The new router and app dir is still in beta and not production-ready.
-> **Expect some performance hits when testing the dashboard**.
-> If you see something broken, you can ping me [@shadcn](https://twitter.com/shadcn).
+## Desenvolvimento local
 
-## Features
+1. Confira as [dependências e os scripts](package.json) antes de instalar. O `postinstall` executa `prisma generate`, mas o repositório não inclui um arquivo `schema.prisma`. Revise essa etapa herdada do projeto original.
+2. Copie [`.env.local.template`](.env.local.template) para `.env.local`. Configure os serviços de teste e inclua `AWS_REKOGNITION_COLLECTION_ID`, exigida por [`env.mjs`](env.mjs). Use o mesmo identificador de coleção das ações do servidor. Mantenha as credenciais fora do Git.
+3. Consulte a [visão geral do sistema](README-SISTEMA.md) e o [guia de configuração](QUICKSTART.md) para conferir os recursos do Supabase e do Rekognition.
+4. Com as dependências e os serviços configurados, use `npm run verify` para checar as integrações e `npm run dev` para iniciar a aplicação. O script de verificação usa `node --env-file`, opção ausente na versão indicada em [`.nvmrc`](.nvmrc). O servidor de desenvolvimento escuta em todas as interfaces de rede.
 
-- New `/app` dir,
-- Routing, Layouts, Nested Layouts and Layout Groups
-- Data Fetching, Caching and Mutation
-- Loading UI
-- Route handlers
-- Metadata files
-- Server and Client Components
-- API Routes and Middlewares
-- Authentication using **NextAuth.js**
-- ORM using **Prisma**
-- Database on **PlanetScale**
-- UI Components built using **Radix UI**
-- Documentation and blog using **MDX** and **Contentlayer**
-- Subscriptions using **Stripe**
-- Styled using **Tailwind CSS**
-- Validations using **Zod**
-- Written in **TypeScript**
+## Origem e licença
 
-## Roadmap
-
-- [x] ~Add MDX support for basic pages~
-- [x] ~Build marketing pages~
-- [x] ~Subscriptions using Stripe~
-- [x] ~Responsive styles~
-- [x] ~Add OG image for blog using @vercel/og~
-- [x] Dark mode
-
-## Known Issues
-
-A list of things not working right now:
-
-1. ~GitHub authentication (use email)~
-2. ~[Prisma: Error: ENOENT: no such file or directory, open '/var/task/.next/server/chunks/schema.prisma'](https://github.com/prisma/prisma/issues/16117)~
-3. ~[Next.js 13: Client side navigation does not update head](https://github.com/vercel/next.js/issues/42414)~
-4. [Cannot use opengraph-image.tsx inside catch-all routes](https://github.com/vercel/next.js/issues/48162)
-
-## Why not tRPC, Turborepo or X?
-
-I might add this later. For now, I want to see how far we can get using Next.js only.
-
-If you have some suggestions, feel free to create an issue.
-
-## Running Locally
-
-1. Install dependencies using pnpm:
-
-```sh
-pnpm install
-```
-
-2. Copy `.env.example` to `.env.local` and update the variables.
-
-```sh
-cp .env.example .env.local
-```
-
-3. Start the development server:
-
-```sh
-pnpm dev
-```
-
-## License
-
-Licensed under the [MIT license](https://github.com/shadcn/taxonomy/blob/main/LICENSE.md).
+A aplicação usa como base o [Taxonomy](https://github.com/shadcn/taxonomy), de shadcn. Consulte a [licença MIT](LICENSE.md) e a [documentação original do template](https://github.com/shadcn/taxonomy#readme).

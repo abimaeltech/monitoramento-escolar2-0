@@ -14,7 +14,7 @@
 
 ### Variáveis de Ambiente Configuradas:
 - ✅ `AWS_REGION` = us-east-2
-- ✅ `AWS_ACCESS_KEY_ID` = AKIAT3FUXN75HEJEX6X3
+- ✅ `AWS_ACCESS_KEY_ID` = `<ID_DA_CHAVE_DE_TESTE>`
 - ✅ `AWS_SECRET_ACCESS_KEY` = Configurado
 - ✅ `AWS_REKOGNITION_COLLECTION_ID` = escola-alunos-principal
 
